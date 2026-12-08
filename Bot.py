@@ -23,11 +23,11 @@ load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")
 
 if not TOKEN:
-    raise RuntimeError("BOT_TOKEN РЅРµ РЅР°Р№РґРµРЅ")
+    raise RuntimeError("BOT_TOKEN \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d")
 
 
 # =========================
-# WEB SERVER (РґР»СЏ Render Рё С‚.Рї.)
+# WEB SERVER (\u0434\u043b\u044f Render \u0438 \u0442.\u043f.)
 # =========================
 
 app = Flask(__name__)
@@ -49,9 +49,9 @@ def run_flask():
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "РџСЂРёРІРµС‚! рџЋµ\n\n"
-        "РћС‚РїСЂР°РІСЊ РјРЅРµ РїСѓР±Р»РёС‡РЅСѓСЋ СЃСЃС‹Р»РєСѓ РЅР° Instagram Reel, "
-        "Рё СЏ РїСЂРёС€Р»СЋ РјСѓР·С‹РєСѓ РёР· РЅРµРіРѕ."
+        "\u041f\u0440\u0438\u0432\u0435\u0442! \U0001f3b5\n\n"
+        "\u041e\u0442\u043f\u0440\u0430\u0432\u044c \u043c\u043d\u0435 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443 \u043d\u0430 Instagram Reel, "
+        "\u0438 \u044f \u043f\u0440\u0438\u0448\u043b\u044e \u043c\u0443\u0437\u044b\u043a\u0443 \u0438\u0437 \u043d\u0435\u0433\u043e."
     )
 
 
@@ -60,7 +60,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # =========================
 
 def download_audio(url: str, temp_dir: str):
-    """РЎРєР°С‡РёРІР°РµС‚ Р·РІСѓРє Рё РІРѕР·РІСЂР°С‰Р°РµС‚ (РїСѓС‚СЊ Рє mp3, РЅР°Р·РІР°РЅРёРµ)."""
+    """\u0421\u043a\u0430\u0447\u0438\u0432\u0430\u0435\u0442 \u0437\u0432\u0443\u043a \u0438 \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 (\u043f\u0443\u0442\u044c \u043a mp3, \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0435)."""
     options = {
         "format": "bestaudio/best",
         "outtmpl": os.path.join(temp_dir, "%(id)s.%(ext)s"),
@@ -88,7 +88,7 @@ def download_audio(url: str, temp_dir: str):
         },
     }
 
-    # Р•СЃР»Рё РµСЃС‚СЊ С„Р°Р№Р» cookies.txt СЂСЏРґРѕРј СЃ Р±РѕС‚РѕРј, РёСЃРїРѕР»СЊР·СѓРµРј РµРіРѕ
+    # \u0415\u0441\u043b\u0438 \u0435\u0441\u0442\u044c \u0444\u0430\u0439\u043b cookies.txt \u0440\u044f\u0434\u043e\u043c \u0441 \u0431\u043e\u0442\u043e\u043c, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u043c \u0435\u0433\u043e
     if os.path.exists("cookies.txt"):
         options["cookiefile"] = "cookies.txt"
 
@@ -100,7 +100,7 @@ def download_audio(url: str, temp_dir: str):
     ]
 
     if not mp3_files:
-        raise Exception("MP3 С„Р°Р№Р» РЅРµ РЅР°Р№РґРµРЅ")
+        raise Exception("MP3 \u0444\u0430\u0439\u043b \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d")
 
     title = info.get("title") or "Instagram Audio"
     return os.path.join(temp_dir, mp3_files[0]), title
@@ -113,10 +113,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     url = update.message.text.strip()
 
     if "instagram.com" not in url:
-        await update.message.reply_text("вќ— РћС‚РїСЂР°РІСЊ СЃСЃС‹Р»РєСѓ РЅР° Instagram Reel.")
+        await update.message.reply_text("\u2757 \u041e\u0442\u043f\u0440\u0430\u0432\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u043d\u0430 Instagram Reel.")
         return
 
-    await update.message.reply_text("вЏі РџРѕР»СѓС‡РёР» СЃСЃС‹Р»РєСѓ! РќР°С‡РёРЅР°СЋ РѕР±СЂР°Р±РѕС‚РєСѓ...")
+    await update.message.reply_text("\u23f3 \u041f\u043e\u043b\u0443\u0447\u0438\u043b \u0441\u0441\u044b\u043b\u043a\u0443! \u041d\u0430\u0447\u0438\u043d\u0430\u044e \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0443...")
 
     temp_dir = tempfile.mkdtemp()
 
@@ -125,7 +125,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         if os.path.getsize(mp3_path) > 48 * 1024 * 1024:
             await update.message.reply_text(
-                "вќЊ Р¤Р°Р№Р» СЃР»РёС€РєРѕРј Р±РѕР»СЊС€РѕР№ РґР»СЏ Telegram."
+                "\u274c \u0424\u0430\u0439\u043b \u0441\u043b\u0438\u0448\u043a\u043e\u043c \u0431\u043e\u043b\u044c\u0448\u043e\u0439 \u0434\u043b\u044f Telegram."
             )
             return
 
@@ -134,7 +134,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 audio=audio,
                 title=title[:64],
                 performer="Instagram",
-                caption="рџЋµ Р“РѕС‚РѕРІРѕ!",
+                caption="\U0001f3b5 \u0413\u043e\u0442\u043e\u0432\u043e!",
             )
 
     except yt_dlp.utils.DownloadError as error:
@@ -142,18 +142,18 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         if "429" in str(error):
             await update.message.reply_text(
-                "вќЊ Instagram РІСЂРµРјРµРЅРЅРѕ РѕРіСЂР°РЅРёС‡РёР» Р·Р°РїСЂРѕСЃС‹.\n\n"
-                "РџРѕРїСЂРѕР±СѓР№ РЅРµРјРЅРѕРіРѕ РїРѕР·Р¶Рµ."
+                "\u274c Instagram \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0438\u043b \u0437\u0430\u043f\u0440\u043e\u0441\u044b.\n\n"
+                "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439 \u043d\u0435\u043c\u043d\u043e\u0433\u043e \u043f\u043e\u0437\u0436\u0435."
             )
         else:
             await update.message.reply_text(
-                "вќЊ РќРµ СѓРґР°Р»РѕСЃСЊ СЃРєР°С‡Р°С‚СЊ.\n"
-                "РЎСЃС‹Р»РєР° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РїСѓР±Р»РёС‡РЅРѕР№."
+                "\u274c \u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043a\u0430\u0447\u0430\u0442\u044c.\n"
+                "\u0421\u0441\u044b\u043b\u043a\u0430 \u0434\u043e\u043b\u0436\u043d\u0430 \u0431\u044b\u0442\u044c \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u043e\u0439."
             )
 
     except Exception as error:
         print("ERROR:", str(error))
-        await update.message.reply_text("вќЊ РџСЂРѕРёР·РѕС€Р»Р° РѕС€РёР±РєР°. РџРѕРїСЂРѕР±СѓР№ РµС‰С‘ СЂР°Р·.")
+        await update.message.reply_text("\u274c \u041f\u0440\u043e\u0438\u0437\u043e\u0448\u043b\u0430 \u043e\u0448\u0438\u0431\u043a\u0430. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439 \u0435\u0449\u0451 \u0440\u0430\u0437.")
 
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
@@ -172,7 +172,7 @@ def main():
         MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message)
     )
 
-    print("Р‘РѕС‚ Р·Р°РїСѓС‰РµРЅ")
+    print("\u0411\u043e\u0442 \u0437\u0430\u043f\u0443\u0449\u0435\u043d")
     application.run_polling()
 
 
