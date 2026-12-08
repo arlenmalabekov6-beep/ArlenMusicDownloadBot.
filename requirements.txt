@@ -1,5 +1,5 @@
 python-telegram-bot
-python-dotenv
 flask
+python-dotenv
 yt-dlp
 imageio-ffmpeg
